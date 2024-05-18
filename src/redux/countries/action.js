@@ -30,7 +30,13 @@ export const getCountryData = (name) => async (dispatch) => {
             }
         })
     } catch(error) {
-        alert(error.message)
+        // alert(error.message)
+        dispatch({
+            type: types.GET_NAME_COUNTRIES,
+            payload: {
+                country: []
+            }
+        })
     }
 }
 
@@ -44,7 +50,13 @@ export const getCurrency = (code) => async (dispatch) => {
             }
         })
     } catch(error) {
-        alert(error.message)
+        // alert(error.message)
+        dispatch({
+            type: types.GET_NAME_COUNTRIES,
+            payload: {
+                currency: []
+            }
+        })
     }
 }
 
@@ -58,6 +70,12 @@ export const getCallingCode = (code) => async (dispatch) => {
             }
         })
     } catch(error) {
-        alert(error.message)
+        // alert(error.message)
+        dispatch({
+            type: types.GET_NAME_COUNTRIES,
+            payload: {
+                callingcode: []
+            }
+        })
     }
 }

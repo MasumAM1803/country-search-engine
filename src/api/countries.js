@@ -3,6 +3,9 @@ const BASE_URL = 'https://restcountries.com';
 export const countriesAPI = {
 
     getNameCountries: async(name) => {
+        if (name === null || name ==='' ) {
+            throw new Error("The Name is Empty")
+        }
         const response = await fetch(`${BASE_URL}/v3.1/name/${name}`)
 
         const { status, statusText } = response;
@@ -20,6 +23,9 @@ export const countriesAPI = {
     },
 
     getFullNameCountry: async(name) => {
+        if (name === null || name ==='' ) {
+            throw new Error("The Name is Empty")
+        }
         const response = await fetch(`${BASE_URL}/v3.1/name/${name}?fullText=true`)
 
         const { status, statusText } = response;

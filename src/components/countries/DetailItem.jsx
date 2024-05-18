@@ -50,10 +50,10 @@ export const DetailItem = ({
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-x-7 gap-y-5'>
                     <Card className='text-left max-h-fit border-opacity-30'>
                         <div className='flex items-center justify-between'>
-                            <div id='card-content'>
+                            <div id='card-content' className='max-w-[50%] md:max-w-[60%]'>
                                 <h2 className='text-[18px] font-semibold'>LatLong</h2>
                                 <div className='flex'>
-                                    <h1 className='top-content__title text-[#8362F2]'>{ JSON.stringify(latlng).replace(/[[\]]/g, "") }</h1>
+                                    <h1 className='top-content__title text-[#8362F2] overflow-auto'>{ JSON.stringify(latlng).replace(/[[\]]/g, "") }</h1>
                                 </div>
                             </div>
                             <div className={`bg-[url('${globeImage}')] bg-center bg-no-repeat h-[60px] w-[100px] flex items-center`} >
@@ -76,7 +76,26 @@ export const DetailItem = ({
                         <h2 className='text-[18px] font-semibold'>Calling Code</h2>
                         <div className='flex text-[48px] font-[700] text-[#8362F2]'>
                             <h2>{idd.root.replace("+", "")}</h2>
-                            <h2>{idd.suffixes}</h2>
+                            <h2>
+                                {
+                                    idd.suffixes.length > 1 ?
+                                    <ol className='grid grid-cols-2 md:grid-cols-3 gap-4'>
+                                        {
+                                            idd.suffixes.map((item, index) => (
+                                                <li key={index} className='border px-1'>{item}</li>
+                                            ))
+                                        }
+                                    </ol>
+                                    : 
+                                    <ol>
+                                        {
+                                            idd.suffixes.map((item, index) => (
+                                                <li key={index}>{item}</li>
+                                            ))
+                                        }
+                                    </ol>
+                                }
+                            </h2>
                         </div>
                         <div className='font-[500]'>
                             <Popover
