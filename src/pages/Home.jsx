@@ -14,7 +14,6 @@ function Home() {
   const name = searchParams.get('name');
   function changeSearchParams(name) {
     setSearchParams({name})
-    // dispatch(getSuggestionContry(name))
   }
 
   useEffect(() => {
