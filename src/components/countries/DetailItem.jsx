@@ -102,7 +102,6 @@ export const DetailItem = ({
                         <h2 className='text-[18px] font-semibold'>Currency</h2>
                         <h2 className='text-[48px] font-[700] text-[#8362F2]'>{Object.keys(currencies)}</h2>
                         <p className='font-[500]'>
-                            {/* <span id='currency_hover' className='text-[#8362F2] underline hover:cursor-pointer'>{currency.length} country </span> with this currency */}
                             <Popover
                                 trigger="hover"
                                 aria-labelledby="default-popover"
