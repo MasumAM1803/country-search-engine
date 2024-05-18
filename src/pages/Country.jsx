@@ -1,8 +1,10 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { getCountryData } from "../redux/countries/action";
 import { DetailItem } from "../components/countries/DetailItem";
+import { Button } from "flowbite-react";
+import { HiOutlineArrowNarrowLeft } from "react-icons/hi";
 
 export const CountryPage = () => {
     const { name } = useParams()
@@ -16,12 +18,19 @@ export const CountryPage = () => {
     
     return (
         <>
-            <h1>Country Page</h1>
-            {
-                country.map((item, index) => (
-                    <DetailItem key={index} {...item} />
-                ))
-            }
+            <Link to="/">
+                <Button className="bg-[#8362F2] hover:bg-[#8362F2]">
+                    <HiOutlineArrowNarrowLeft className="mr-2 h-5 w-5" />
+                    Back to Homepage
+                </Button>
+            </Link>
+            <div id="content">
+                {
+                    country.map((item, index) => (
+                        <DetailItem key={index} {...item} />
+                    ))
+                }
+            </div>
         </>
     )
 }

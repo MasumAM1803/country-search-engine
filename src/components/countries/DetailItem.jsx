@@ -1,11 +1,14 @@
-import PropTypes from 'prop-types'
-import { getCallingCode, getCurrency } from '../../redux/countries/action'
-import { useDispatch, useSelector } from 'react-redux'
+import PropTypes from 'prop-types';
+import { getCallingCode, getCurrency } from '../../redux/countries/action';
+import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
+import { Badge, Card } from 'flowbite-react';
+import globeImage from '../../assets/globe.svg';
 
 export const DetailItem = ({
     name,
     flags,
+    altSpellings,
     capital,
     region,
     subregion,
@@ -26,25 +29,70 @@ export const DetailItem = ({
     }, [dispatch, name])
 
     return (
-        <div>
-            <h1>{name.common}</h1>
-            <img src={flags.png} className='border' alt={name.common} />
-            <h1>{capital}</h1>
-            <h1>{region}</h1>
-            <h1>{subregion}</h1>
-            {
-                latlng.map((item, index) => (
-                    <h1 key={index}>{item}</h1>
-                ))
-            }
-            <div className='flex'>
-                <h1>{idd.root.replace("+", "")}</h1>
-                <h1>{idd.suffixes}</h1>
+        <div className='mt-3'>
+            <div id='top-content' className='mb-4'>
+                <div id='title' className='flex items-center gap-3'>
+                    <h1 className='top-content__title'>{name.common}</h1>
+                    <img src={flags.png} className='border max-w-[46px] h-fit' alt={name.common} />
+                </div>
+                <ol className='flex items-center gap-3 text-left'>
+                    {
+                        altSpellings.map((item, index) => (
+                            <li key={index}>
+                                <Badge className='rounded-lg bg-[#8DD4CC] text-white'>{item}</Badge>
+                            </li>
+                        ))
+                    }
+                </ol>
             </div>
-            <div>
-                <p>
-                    {callingcode.length} country with this calling code
-                </p>
+            <div id='center-content' className='my-2'>
+                <div className='grid grid-cols-2 gap-x-7 gap-y-5'>
+                    <Card className='text-left max-h-fit border-opacity-30'>
+                        <div className='flex items-center justify-between'>
+                            <div id='card-content'>
+                                <h2 className='text-[18px] font-semibold'>LatLong</h2>
+                                <div className='flex'>
+                                    <h1 className='top-content__title text-[#8362F2]'>{ JSON.stringify(latlng).replace(/[\[\]]/g, "") }</h1>
+                                </div>
+                            </div>
+                            <div className={`bg-[url('${globeImage}')] bg-center bg-no-repeat h-[60px] w-[100px] flex items-center`} >
+                                <img src={globeImage} className='w-[204px] object-cover' alt="globe" />
+                            </div>
+                        </div>
+                    </Card>
+                    <Card className='text-left max-h-fit border-opacity-30'>
+                        <ol>
+                            <li>Capital: <span className='font-semibold'>{capital}</span></li>
+                            <li>Region: <span className='font-semibold'>{region}</span></li>
+                            <li>Subregion: <span className='font-semibold'>{subregion}</span></li>
+                        </ol>
+                    </Card>
+                </div>
+            </div>
+            <div id='bottom-content'>
+                <div className='grid grid-cols-2 gap-x-7 gap-y-5 mt-8'>
+                    <div className='text-left'>
+                        <h2 className='text-[18px] font-semibold'>Calling Code</h2>
+                        <div className='flex text-[48px] font-[700] text-[#8362F2]'>
+                            <h2>{idd.root.replace("+", "")}</h2>
+                            <h2>{idd.suffixes}</h2>
+                        </div>
+                        <p className='font-[500]'>
+                            <span className='text-[#8362F2] underline hover:cursor-pointer'>{callingcode.length} country </span> with this calling code
+                        </p>
+                    </div>
+                    <div className='text-left'>
+                        <h2 className='text-[18px] font-semibold'>Currency</h2>
+                        <h2 className='text-[48px] font-[700] text-[#8362F2]'>{Object.keys(currencies)}</h2>
+                        <p className='font-[500]'>
+                            <span className='text-[#8362F2] underline hover:cursor-pointer'>{currency.length} country </span> with this currency
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <hr className='my-8' />
+            <div id='callingcode'>
                 <ol>
                     {
                         callingcode.map((item, index) => (
@@ -53,12 +101,7 @@ export const DetailItem = ({
                     }
                 </ol>
             </div>
-
-            <h1>{Object.keys(currencies)}</h1>
-            <div>
-                <p>
-                    {currency.length} country with this currency
-                </p>
+            <div id='currency'>
                 <ol>
                     {
                         currency.map((item, index) => (
@@ -74,6 +117,7 @@ export const DetailItem = ({
 DetailItem.propTypes = {
     name: PropTypes.any,
     flags: PropTypes.any,
+    altSpellings: PropTypes.arrayOf(PropTypes.string),
     capital: PropTypes.arrayOf(PropTypes.string),
     region: PropTypes.string,
     subregion: PropTypes.string,
