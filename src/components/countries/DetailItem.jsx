@@ -2,8 +2,9 @@ import PropTypes from 'prop-types';
 import { getCallingCode, getCurrency } from '../../redux/countries/action';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import { Badge, Card } from 'flowbite-react';
+import { Badge, Button, Card, Popover } from 'flowbite-react';
 import globeImage from '../../assets/globe.svg';
+
 
 export const DetailItem = ({
     name,
@@ -78,37 +79,50 @@ export const DetailItem = ({
                             <h2>{idd.suffixes}</h2>
                         </div>
                         <p className='font-[500]'>
-                            <span className='text-[#8362F2] underline hover:cursor-pointer'>{callingcode.length} country </span> with this calling code
+                            <Popover
+                                trigger="hover"
+                                aria-labelledby="default-popover"
+                                content={
+                                    <ol className="text-left space-y-2 p-3 min-w-[160px] bg-[#525252] text-white text-sm font-normal">
+                                        {
+                                            callingcode.map((item, index) => (
+                                                <li key={index}>{item.name}</li>
+                                            ))
+                                        }
+                                    </ol>
+                                }
+                                arrow={false}
+                                >
+                                <span className='text-[#8362F2] underline hover:cursor-pointer'>{callingcode.length} country </span>
+                            </Popover>
+                            with this calling code
                         </p>
                     </div>
                     <div className='text-left'>
                         <h2 className='text-[18px] font-semibold'>Currency</h2>
                         <h2 className='text-[48px] font-[700] text-[#8362F2]'>{Object.keys(currencies)}</h2>
                         <p className='font-[500]'>
-                            <span className='text-[#8362F2] underline hover:cursor-pointer'>{currency.length} country </span> with this currency
+                            {/* <span id='currency_hover' className='text-[#8362F2] underline hover:cursor-pointer'>{currency.length} country </span> with this currency */}
+                            <Popover
+                                trigger="hover"
+                                aria-labelledby="default-popover"
+                                content={
+                                    <ol className="text-left space-y-2 p-3 min-w-[160px] bg-[#525252] text-white text-sm font-normal">
+                                        {
+                                            currency.map((item, index) => (
+                                                <li key={index}>{item.name}</li>
+                                            ))
+                                        }
+                                    </ol>
+                                }
+                                arrow={false}
+                                >
+                                <span className='text-[#8362F2] underline hover:cursor-pointer'>{currency.length} country </span>
+                            </Popover>
+                            with this currency
                         </p>
                     </div>
                 </div>
-            </div>
-            
-            <hr className='my-8' />
-            <div id='callingcode'>
-                <ol>
-                    {
-                        callingcode.map((item, index) => (
-                            <li key={index}>{item.name}</li>
-                        ))
-                    }
-                </ol>
-            </div>
-            <div id='currency'>
-                <ol>
-                    {
-                        currency.map((item, index) => (
-                            <li key={index}>{item.name}</li>
-                        ))
-                    }
-                </ol>
             </div>
         </div>
     )

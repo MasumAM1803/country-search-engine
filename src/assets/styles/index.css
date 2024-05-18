@@ -45,7 +45,6 @@ body {
   font-weight: 700;
 }
 
-
 @media screen and (max-width: 780px) {
   .home-title {
     font-size: 64px;
