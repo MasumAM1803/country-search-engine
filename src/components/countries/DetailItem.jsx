@@ -3,7 +3,6 @@ import { getCallingCode, getCurrency } from '../../redux/countries/action';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { Badge, Card, Popover } from 'flowbite-react';
-import globeImage from '../../assets/globe.svg';
 
 
 export const DetailItem = ({
@@ -32,11 +31,11 @@ export const DetailItem = ({
     return (
         <div className='mt-3'>
             <div id='top-content' className='mb-4'>
-                <div id='title' className='flex items-center gap-3'>
-                    <h1 className='top-content__title'>{name.common}</h1>
+                <div id='title' className='grid grid-cols-1 sm:grid-cols-2 w-fit items-center gap-3 mb-4 md:mb-0'>
+                    <h1 className='top-content__title text-left'>{name.common}</h1>
                     <img src={flags.png} className='border max-w-[46px] h-fit' alt={name.common} />
                 </div>
-                <ol className='flex items-center gap-3 text-left'>
+                <ol className='grid grid-cols-2 md:grid-cols-none md:grid-flow-col md:auto-cols-max w-fit items-center gap-2 text-left'>
                     {
                         altSpellings.map((item, index) => (
                             <li key={index}>
@@ -49,15 +48,14 @@ export const DetailItem = ({
             <div id='center-content' className='my-2'>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-x-7 gap-y-5'>
                     <Card className='text-left max-h-fit border-opacity-30'>
-                        <div className='flex items-center justify-between'>
-                            <div id='card-content' className='max-w-[50%] md:max-w-[60%]'>
+                        <div className='flex items-center justify-between relative'>
+                            <div id='card-content' className='max-w-[100%]'>
                                 <h2 className='text-[18px] font-semibold'>LatLong</h2>
                                 <div className='flex'>
-                                    <h1 className='top-content__title text-[#8362F2] overflow-auto'>{ JSON.stringify(latlng).replace(/[[\]]/g, "") }</h1>
+                                    <h1 className='top-content__title text-[#8362F2] overflow-auto z-10'>{ JSON.stringify(latlng).replace(/[[\]]/g, "") }</h1>
                                 </div>
                             </div>
-                            <div className={`bg-[url('${globeImage}')] bg-center bg-no-repeat h-[60px] w-[100px] flex items-center`} >
-                                <img src={globeImage} className='w-[204px] object-cover' alt="globe" />
+                            <div className={`h-[120px] w-[204px] absolute right-0 bottom-0 globe-image -mb-6 -mr-6`} >
                             </div>
                         </div>
                     </Card>

@@ -50,6 +50,13 @@ body {
   font-weight: 700;
 }
 
+.globe-image {
+  background-image: url('../globe.svg');
+  background-position: top;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 @media screen and (max-width: 780px) {
   #root {
     width: 100%;
@@ -57,5 +64,10 @@ body {
 
   .home-title {
     font-size: 64px;
+  }
+
+  .top-content__title {
+    font-size: 32px;
+    font-weight: 700;
   }
 }
