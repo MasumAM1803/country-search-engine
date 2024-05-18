@@ -7,7 +7,8 @@ export const SearchBar = ({ keyword = '', keywordChange }) => {
     return (
         <div className="max-w-full">
             <TextInput
-                id="country"
+                id="country_input"
+                color="white"
                 type="text"
                 rightIcon={HiOutlineSearch}
                 placeholder="Type any country name"

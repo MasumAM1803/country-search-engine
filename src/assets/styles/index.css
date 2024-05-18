@@ -40,6 +40,15 @@ body {
   line-height: 85.92px;
 }
 
+#sugession-card > div {
+  gap: 0.25rem !important;
+  padding: 0;
+}
+
+#country_input {
+  border-color: #C8C8C8 !important;
+}
+
 #back-btn:hover {
   background-color: #8362F2;
   opacity: 90%;

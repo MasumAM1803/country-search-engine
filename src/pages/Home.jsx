@@ -26,7 +26,7 @@ function Home() {
       <div>
         <SearchBar keyword={name || ''} keywordChange={changeSearchParams} />
         {name !== '' && name !== null && 
-          <Card className="max-w-ful">
+          <Card id="sugession-card" className="max-w-full mt-2 border-opacity-30">
             {
               countries.length !== 0 ? 
               <>
