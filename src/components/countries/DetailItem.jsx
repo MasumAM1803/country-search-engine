@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { getCallingCode, getCurrency } from '../../redux/countries/action';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import { Badge, Button, Card, Popover } from 'flowbite-react';
+import { Badge, Card, Popover } from 'flowbite-react';
 import globeImage from '../../assets/globe.svg';
 
 
@@ -53,7 +53,7 @@ export const DetailItem = ({
                             <div id='card-content'>
                                 <h2 className='text-[18px] font-semibold'>LatLong</h2>
                                 <div className='flex'>
-                                    <h1 className='top-content__title text-[#8362F2]'>{ JSON.stringify(latlng).replace(/[\[\]]/g, "") }</h1>
+                                    <h1 className='top-content__title text-[#8362F2]'>{ JSON.stringify(latlng).replace(/[[\]]/g, "") }</h1>
                                 </div>
                             </div>
                             <div className={`bg-[url('${globeImage}')] bg-center bg-no-repeat h-[60px] w-[100px] flex items-center`} >
