@@ -40,6 +40,11 @@ body {
   line-height: 85.92px;
 }
 
+#back-btn:hover {
+  background-color: #8362F2;
+  opacity: 90%;
+}
+
 .top-content__title {
   font-size: 48px;
   font-weight: 700;
@@ -49,7 +54,7 @@ body {
   #root {
     width: 100%;
   }
-  
+
   .home-title {
     font-size: 64px;
   }
