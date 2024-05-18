@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { SearchBar } from "../components/SearchBar";
 import { useDispatch, useSelector } from "react-redux";
 import { getSuggestionContry } from "../redux/countries/action";
 import { CountryItem } from "../components/countries/Item";
+import { Card } from "flowbite-react";
 
 function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -13,21 +14,35 @@ function Home() {
   const name = searchParams.get('name');
   function changeSearchParams(name) {
     setSearchParams({name})
-    dispatch(getSuggestionContry(name))
+    // dispatch(getSuggestionContry(name))
   }
+
+  useEffect(() => {
+    dispatch(getSuggestionContry(name))
+}, [dispatch, name])
   
   return (
-    <div>
-      <h1 className="">Country</h1>
-      <SearchBar keyword={name || ''} keywordChange={changeSearchParams} />
-      {
-        countries.length !== 0 ?
-          countries.map((country, id) => (
-            <CountryItem key={id} {...country}/>
-          ))
-        :
-          <h1 className="text-red-600">Data Not Found</h1>
-      }
+    <div className="flex flex-col gap-y-8">
+      <h1 className="home-title">Country</h1>
+      <div>
+        <SearchBar keyword={name || ''} keywordChange={changeSearchParams} />
+        {name !== '' && name !== null && 
+          <Card className="max-w-ful">
+            {
+              countries.length !== 0 ? 
+              <>
+                {
+                  countries.map((country, index) => (
+                    <CountryItem key={index} {...country}/>
+                  ))
+                }
+              </>
+              :
+              <CountryItem name=""/>
+            }
+          </Card>
+        }
+      </div>
     </div>
   )
 }

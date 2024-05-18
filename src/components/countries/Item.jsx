@@ -5,9 +5,16 @@ export const CountryItem = ({
     name
 }) => {
     return (
-        <div>
-            <Link to={`country/${name.common}`}>{name.common}</Link>
-        </div>
+        <>
+            {name === "" ?
+                <h1 className="text-red-600">Data Not Found</h1>
+                :
+                <Link to={`country/${name.common}`} className="text-md text-left">
+                    {name.common}
+                </Link>
+            }
+            
+        </>
     )
 }
 

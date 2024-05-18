@@ -1,8 +1,8 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import HomePage from '../pages/Home';
-import { CountryPage } from '../pages/Country';
-import NotFound from '../pages/NotFound';
+import HomePage from './pages/Home';
+import { CountryPage } from './pages/Country';
+import NotFound from './pages/NotFound';
 
 function Router() {
   return (

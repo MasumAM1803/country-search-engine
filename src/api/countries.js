@@ -6,6 +6,7 @@ export const countriesAPI = {
         const response = await fetch(`${BASE_URL}/v3.1/name/${name}`)
 
         const { status, statusText } = response;
+        
         if (status !== 200) {
             throw new Error(statusText)
         }
