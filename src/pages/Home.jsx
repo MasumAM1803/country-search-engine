@@ -17,7 +17,8 @@ function Home() {
   }
   
   return (
-    <>
+    <div>
+      <h1 className="">Country</h1>
       <SearchBar keyword={name || ''} keywordChange={changeSearchParams} />
       {
         countries.length !== 0 ?
@@ -26,12 +27,8 @@ function Home() {
           ))
         :
           <h1 className="text-red-600">Data Not Found</h1>
-
-        // countries.map((country, id) => (
-        //   <CountryItem key={id} {...country}/>
-        // ))
       }
-    </>
+    </div>
   )
 }
 
