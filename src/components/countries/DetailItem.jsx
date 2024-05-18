@@ -78,7 +78,7 @@ export const DetailItem = ({
                             <h2>{idd.root.replace("+", "")}</h2>
                             <h2>{idd.suffixes}</h2>
                         </div>
-                        <p className='font-[500]'>
+                        <div className='font-[500]'>
                             <Popover
                                 trigger="hover"
                                 aria-labelledby="default-popover"
@@ -96,12 +96,12 @@ export const DetailItem = ({
                                 <span className='text-[#8362F2] underline hover:cursor-pointer'>{callingcode.length} country </span>
                             </Popover>
                             with this calling code
-                        </p>
+                        </div>
                     </div>
                     <div className='text-left'>
                         <h2 className='text-[18px] font-semibold'>Currency</h2>
                         <h2 className='text-[48px] font-[700] text-[#8362F2]'>{Object.keys(currencies)}</h2>
-                        <p className='font-[500]'>
+                        <div className='font-[500]'>
                             <Popover
                                 trigger="hover"
                                 aria-labelledby="default-popover"
@@ -119,7 +119,7 @@ export const DetailItem = ({
                                 <span className='text-[#8362F2] underline hover:cursor-pointer'>{currency.length} country </span>
                             </Popover>
                             with this currency
-                        </p>
+                        </div>
                     </div>
                 </div>
             </div>

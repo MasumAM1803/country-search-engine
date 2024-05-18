@@ -11,7 +11,6 @@ export const getSuggestionContry = (name) => async (dispatch) => {
             }
         })
     } catch(error) {
-        // alert(error.message)
         dispatch({
             type: types.GET_NAME_COUNTRIES,
             payload: {
