@@ -47,7 +47,7 @@ export const DetailItem = ({
                 </ol>
             </div>
             <div id='center-content' className='my-2'>
-                <div className='grid grid-cols-2 gap-x-7 gap-y-5'>
+                <div className='grid grid-cols-1 md:grid-cols-2 gap-x-7 gap-y-5'>
                     <Card className='text-left max-h-fit border-opacity-30'>
                         <div className='flex items-center justify-between'>
                             <div id='card-content'>
@@ -71,7 +71,7 @@ export const DetailItem = ({
                 </div>
             </div>
             <div id='bottom-content'>
-                <div className='grid grid-cols-2 gap-x-7 gap-y-5 mt-8'>
+                <div className='grid grid-cols-1 md:grid-cols-2 gap-x-7 gap-y-5 mt-8'>
                     <div className='text-left'>
                         <h2 className='text-[18px] font-semibold'>Calling Code</h2>
                         <div className='flex text-[48px] font-[700] text-[#8362F2]'>

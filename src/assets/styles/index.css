@@ -46,6 +46,10 @@ body {
 }
 
 @media screen and (max-width: 780px) {
+  #root {
+    width: 100%;
+  }
+  
   .home-title {
     font-size: 64px;
   }
